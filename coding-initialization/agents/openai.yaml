@@ -1,0 +1,4 @@
+interface:
+  display_name: "Coding Initialization"
+  short_description: "Report-oriented research coding workflow"
+  default_prompt: "Use $coding-initialization to initialize a report-oriented research coding project."
