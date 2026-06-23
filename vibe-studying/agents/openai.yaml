@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vibe Studying"
+  short_description: "Slide-first chapter notes with homework solutions"
+  default_prompt: "Use $vibe-studying to build chapter-by-chapter study notes from slides, exam summaries, and homework PDFs."
