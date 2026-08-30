@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF to Markdown"
+  short_description: "Source-first scholarly PDF transcription"
+  default_prompt: "Use $pdf-to-markdown to convert this research paper into a faithful Markdown transcription with verified formulas and figures."
