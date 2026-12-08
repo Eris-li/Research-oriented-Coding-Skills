@@ -3,5 +3,7 @@
 
 ## Skills
 
+- [`research-beamer-slides`](research-beamer-slides/SKILL.md): 科研汇报 Beamer slides 的固定风格与流程（Madrid 16:9 模板、四种页型、符号首次出现即定义、先给形式再逐步论证、编译后逐页目视检查），附可复制模板。
 - `coding-initialization`: 报告导向的科研代码初始化工作流，约束 notebook 初期开发、Beamer 报告、`reference.bib` 引用规则、中期协作调试和后期封装/tutorial 整理。
 - `pdf-to-markdown`: 面向科研论文的 source-first、PDF-audit 转写流程，保留正文顺序、公式、图片、图注、参考文献与来源核查记录。
+- [`research-project-initialization`](research-project-initialization/SKILL.md): 科研项目架构与文稿规范，覆盖文献及 PDF→Markdown 归档、讨论、按日期归档的 instruction 指导方案、探索推导、正式笔记、可复现脚本、Beamer slides、研究地图与待办管理。

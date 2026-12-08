@@ -22,6 +22,8 @@ Do not treat agreement among OCR systems as stronger evidence than publisher or 
 
 ## Before Conversion
 
+On this machine, use `/Users/eris/Documents/projects/Research-Tools/pdf-ocr` only for PDF-to-Markdown preparation, OCR, and conversion checks. Use its `.venv/bin/python` for `pipeline.py` and `prepare.py`. Formal computation (Mathematica and Python numerical/symbolic work, including SOS/SDP) belongs to `/Users/eris/Documents/projects/Research-Tools/symbolic-computation`; its Python entry is `/Users/eris/Documents/projects/Research-Tools/symbolic-computation/bin/python`, and its Mathematica entries are `bin/mma` / `bin/WolframKernel`. Keep NumPy, SciPy, SymPy, mpmath, and Torch in the OCR environment where OCR dependencies require them.
+
 Read repository instructions and inspect the destination object before writing. Preserve the user's existing organization and naming rules. Determine the requested scope: main article only, article plus supplementary material, or selected pages.
 
 Identify the paper from its DOI, title, authors, journal, and publication date. Record the exact PDF used and distinguish the version of record from preprints, accepted manuscripts, and later revisions.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Project Initialization"
+  short_description: "初始化科研项目架构，统一文献、讨论与指导归档、推导、笔记、脚本和报告"
+  default_prompt: "使用 $research-project-initialization 初始化或整理当前科研项目，按任务建立文献归档、讨论、按日期归档的 instruction 指导方案、计算稿、正式笔记、脚本、slides、研究地图和待办记录。"

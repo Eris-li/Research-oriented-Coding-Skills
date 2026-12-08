@@ -1,0 +1,53 @@
+\ProvidesPackage{styles/common}
+
+% Math
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+
+% Graphics
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{array}
+
+% Misc
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Conditional file inclusion
+\usepackage{ifthen}
+
+% Compact footnotes for qualifications
+\newcommand{\qualification}[1]{%
+  \vfill
+  {\scriptsize\color{gray} #1}%
+}
+
+% Preliminary result disclaimer
+\newcommand{\preliminary}{%
+  \qualification{Preliminary toy-model result; not independently reviewed or formally adopted.}%
+}
+
+% Notation shortcuts
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\Hel}{\mathrm{Hel}}
+\newcommand{\tx}{\mathrm{tx}}
+\newcommand{\tr}{\operatorname{tr}}
+\DeclareMathOperator{\diag}{diag}
+
+% Figure with fallback placeholder
+\newcommand{\includefigure}[2][width=\linewidth]{%
+  \IfFileExists{#2}{%
+    \includegraphics[#1]{#2}%
+  }{%
+    \begin{tikzpicture}
+      \draw[thick,dashed,gray] (0,0) rectangle (4,2.5);
+      \node[gray] at (2,1.25) {\small [figure pending]};
+    \end{tikzpicture}%
+  }%
+}

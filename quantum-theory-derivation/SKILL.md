@@ -59,6 +59,8 @@ description: 面向量子信息、量子计算理论和量子机器学习问题�
 
 ### 符号计算与数值计算
 
+本机形式化计算（Mathematica 以及 Python 数值/符号计算）统一使用 `/Users/eris/Documents/projects/Research-Tools/symbolic-computation`。Python 固定入口为 `/Users/eris/Documents/projects/Research-Tools/symbolic-computation/bin/python`（启动该环境的 `.venv/bin/python`）；Mathematica 使用同目录的 `bin/mma` / `bin/WolframKernel`。NumPy、SciPy、mpmath、SymPy、Matplotlib、Torch 和 CVXPY（Clarabel/SCS）均在此环境使用。`Research-Tools/pdf-ocr` 只用于 PDF 转 Markdown；其相同包因 OCR 依赖保留，不作为研究计算解释器。
+
 主动在有助于推进或核验推导的环节使用计算工具：
 
 - 用符号计算辅助求导、矩阵运算、化简、求解及级数展开；显式设置相关参数假设，检查化简、求逆和分支选择是否丢失条件或特殊情形。

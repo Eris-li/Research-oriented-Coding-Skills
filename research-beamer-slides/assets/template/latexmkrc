@@ -1,0 +1,11 @@
+$pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build %O %S';
+$out_dir = 'build';
+$pdf_mode = 1;
+
+# Copy final PDF to output/
+END {
+    if (-f 'build/main.pdf') {
+        use File::Copy;
+        copy('build/main.pdf', 'output/main.pdf');
+    }
+}
