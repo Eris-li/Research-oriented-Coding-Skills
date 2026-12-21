@@ -1,0 +1,16 @@
+{
+  "latex-workshop.latex.search.rootFiles.include": [
+    "main.tex"
+  ],
+  "latex-workshop.latex.search.rootFiles.exclude": [
+    "**/build/**",
+    "**/output/**",
+    "**/backup/**",
+    "**/archive/**"
+  ],
+  "latex-workshop.latex.build.rootfileInStatus": true,
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.latex.auxDir": "%OUTDIR%",
+  "latex-workshop.view.pdf.viewer": "tab"
+}

@@ -1,11 +1,5 @@
-$pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build %O %S';
-$out_dir = 'build';
+# Build next to the editable source. No PDF copying step.
 $pdf_mode = 1;
-
-# Copy final PDF to output/
-END {
-    if (-f 'build/main.pdf') {
-        use File::Copy;
-        copy('build/main.pdf', 'output/main.pdf');
-    }
-}
+$pdflatex = 'pdflatex -synctex=1 -interaction=nonstopmode -file-line-error -halt-on-error %O %S';
+$xelatex = 'xelatex -synctex=1 -interaction=nonstopmode -file-line-error -halt-on-error %O %S';
+$lualatex = 'lualatex -synctex=1 -interaction=nonstopmode -file-line-error -halt-on-error %O %S';

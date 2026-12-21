@@ -2,7 +2,57 @@
 \usetheme{Madrid}
 \usecolortheme{default}
 
-\usepackage{styles/common}
+% Math
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+
+% Graphics
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{array}
+
+% Misc
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+% Conditional file inclusion
+\usepackage{ifthen}
+
+% Compact footnotes for qualifications
+\newcommand{\qualification}[1]{%
+  \vfill
+  {\scriptsize\color{gray} #1}%
+}
+
+% Preliminary result disclaimer
+\newcommand{\preliminary}{%
+  \qualification{Preliminary toy-model result; not independently reviewed or formally adopted.}%
+}
+
+% Notation shortcuts
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\softmax}{\operatorname{softmax}}
+\newcommand{\vN}{\mathrm{vN}}
+\newcommand{\Hel}{\mathrm{Hel}}
+\newcommand{\tx}{\mathrm{tx}}
+\newcommand{\tr}{\operatorname{tr}}
+\DeclareMathOperator{\diag}{diag}
+
+% Figure with fallback placeholder
+\newcommand{\includefigure}[2][width=\linewidth]{%
+  \IfFileExists{#2}{%
+    \includegraphics[#1]{#2}%
+  }{%
+    \begin{tikzpicture}
+      \draw[thick,dashed,gray] (0,0) rectangle (4,2.5);
+      \node[gray] at (2,1.25) {\small [figure pending]};
+    \end{tikzpicture}%
+  }%
+}
 
 % Short title in [] keeps the footline readable.
 \title[Short Title]{Full Title of the Report}
@@ -13,12 +63,87 @@
 \setbeamertemplate{navigation symbols}{}
 \setbeamerfont{footnote}{size=\tiny}
 
+% Static frames use fragile=singleslide for source mapping.
+% Remove this option for overlays, pauses or multi-slide frames.
 \begin{document}
 
-\begin{frame}
+\begin{frame}[fragile=singleslide]
 \titlepage
 \end{frame}
 
-\input{sections/01-example}
+% Example frames showing the four page types used in the 2026-10-29 first report.
+
+%% --- Formula page: one key formula block, symbols defined right below ---
+\begin{frame}[fragile=singleslide]
+\frametitle{Key Formula Page}
+
+\begin{block}{Observation Law}
+$$
+n_{k,j}\mid h,\vec n_{<k}\;\sim\;\Pois\!\bigl(q\,N_{k,j}(\vec n_{<k})\,I_{h,j}\bigr)
+$$
+\end{block}
+
+{\small $n_{k,j}$: photon count at pixel $j$ in round $k$; $N_{k,j}$: mean photons sent; $I_{h,j}$: reflectance of scene $h$; $q$: counting efficiency.}
+
+\medskip
+One or two sentences of physical meaning.
+
+\qualification{Assumptions and conclusion boundaries, one line.}
+\end{frame}
+
+\tikzset{
+    flowbox/.style={draw, rounded corners, minimum height=0.75cm,
+                text width=2.3cm, align=center, font=\footnotesize},
+    flowarrow/.style={-{Stealth[length=2mm]}, thick},
+}
+
+%% --- Flowchart page: aligned grid, arrows never cross boxes ---
+\begin{frame}[fragile=singleslide]
+\frametitle{Flowchart Page}
+\centering
+\begin{tikzpicture}
+  \node[flowbox,fill=blue!8] (a) at (0,0) {Step A};
+  \node[flowbox,fill=blue!8] (b) at (2.9,0) {Step B};
+  \node[flowbox,fill=orange!10] (c) at (2.9,-1.45) {Step C};
+  \draw[flowarrow] (a) -- (b);
+  \draw[flowarrow] (b) -- (c);
+\end{tikzpicture}
+
+\qualification{What the flowchart does not show.}
+\end{frame}
+
+%% --- Result page: figure is the main body, numbers in backup ---
+\begin{frame}[fragile=singleslide]
+\frametitle{Result Page}
+\centering
+\includefigure[width=0.64\linewidth]{assets/fig_example.pdf}
+
+\medskip
+{\small Definition of plotted quantities. Full table in backup.}
+
+\preliminary
+\qualification{Estimator, intervals, and what the result does not establish.}
+\end{frame}
+
+%% --- Summary table page ---
+% Use a concise caption and keep any limits visible on this frame.
+\begin{frame}[fragile=singleslide]
+\frametitle{Summary Table Page}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Strategy & Train & Test \\
+\midrule
+A & -- & -- \\
+B & -- & -- \\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\raggedright
+One-sentence takeaway.
+
+\preliminary
+\end{frame}
 
 \end{document}

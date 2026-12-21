@@ -13,9 +13,11 @@ description: 用 LaTeX Beamer 制作科研汇报 slides（组会、导师汇报�
 
 ## 起步
 
-复制 `assets/template/` 为新报告目录（项目没有规定时用 `slides/<标题>（YYYY-MM-DD）/`），改 `main.tex` 的标题、短标题（`\title[短标题]{全称}`，避免页脚拼接）、作者与日期。目录职责：`main.tex`、`latexmkrc`、`README.md` 在根；正文按节放 `sections/`；公共样式 `styles/common.sty`；图放 `assets/`；中间文件 `build/`；成品 `output/main.pdf`。
+复制 `assets/template/` 为新报告目录（项目没有规定时用 `slides/<标题>（YYYY-MM-DD）/`）。在 `main.tex` 中修改标题、短标题（`\title[短标题]{全称}`，避免页脚拼接）、作者、日期和各页正文。四种示例页、记号宏、`\qualification`、`\preliminary` 和 `\includefigure` 都在主文件中。用 `\section` 和 frame 标题导航，含备份页也不按节另建 TeX。图片可放 `assets/`，保留项目自有的文献库和必要样式。
 
-`styles/common.sty` 提供：`\qualification{...}`（页底灰色小字限定语）、`\preliminary`（初步结果声明）、`\includefigure[...]{...}`（缺图时显示占位框）、`\Pois` 等记号宏。`sections/01-example.tex` 有四种页型的示例。
+作者应能直接修改 `main.tex`，保存后更新同目录 `main.pdf` 和 `main.synctex.gz`。不能让生成器覆盖作者的手工编辑。模板的 `.vscode/settings.json` 适用于单独打开报告文件夹。若从项目根打开，按真实相对路径合并设置，保留其他合法入口。通过 Remote SSH 工作时核对远端扩展、编译引擎与实际主文件。不要覆盖既有配置。修订历史稿时先核实路径依赖和迁移范围。
+
+静态单页采用 `\begin{frame}[fragile=singleslide]`，下一行单独写 `\frametitle{...}`，方便 SyncTeX 定位。保留独占一行的 `\end{frame}`。含 `\pause`、overlay 或自动分帧时移除单页选项，按需要使用标准 frame 或 fragile，保留原有逐步展示效果。复杂帧有时定位到帧末，抽查时从页内正文或 `\end{frame}` 跳转，确认页码和反查所在帧。
 
 ## 版式
 
@@ -44,11 +46,10 @@ description: 用 LaTeX Beamer 制作科研汇报 slides（组会、导师汇报�
 
 ## 编译与检查（交付前必做）
 
-1. `latexmk -pdf -output-directory=build main.tex`（`latexmkrc` 把 PDF 拷到 `output/main.pdf`；图片更新后用 `latexmk -g` 强制重编）。
-2. 查 `build/main.log`：除主题固有的页脚 hbox 警告外，消除所有 `Overfull \vbox` 与正文 `Overfull \hbox`。
-3. 用 `pdftoppm -r 60 -png output/main.pdf build/preview/p` 渲染每页，逐页目视检查文字溢出、图是否可读、TikZ 是否重叠、页底限定语是否压到页脚；可拼成缩略图总览。
-4. 未编译、未目视检查的不得称已验证。
-5. 每次修改在报告目录 `README.md` 的修订记录里写明改了什么、依据什么、改前源文件备份位置（放 `build/`）。
+1. 在报告目录运行 `latexmk -pdf -synctex=1 main.tex`，项目需要时改用相应引擎。图片更新未触发重编时加 `-g`。检查 `main.pdf` 和 `main.synctex.gz` 均与当前源稿对应，禁止在退出钩子中复制旧 PDF。
+2. 检查 `main.log` 的缺失引用、字体、`Overfull \vbox` 和正文 `Overfull \hbox`。如当前任务配置了 VS Code，核实 LaTeX Workshop 按保存构建、内置查看器打开同目录 PDF，主文件搜索排除试稿和构建目录。首次配置或迁移时在临时副本中修改一页、重编、还原，确认预览文字随之更新。抽查首尾页的 `synctex view` 与 `synctex edit`，确认回到正确的 frame。
+3. 先建立 `build/preview/`，用 `pdftoppm -r 60 -png main.pdf build/preview/p` 渲染每页，逐页目视检查文字溢出、图是否可读、TikZ 是否重叠、页底限定语是否压到页脚。
+4. 区分命令行核验与实际编辑器测试。分别报告编译、目视和跳转检查，未做的不得称已验证。每次修改在报告 README 的修订记录里写明改动、依据和旧版位置。优先用版本控制保留旧版，避免可被误选为根文件的备份 TeX。
 
 ## 写作语气
 

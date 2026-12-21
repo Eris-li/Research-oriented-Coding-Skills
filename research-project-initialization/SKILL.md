@@ -52,16 +52,20 @@ description: "初始化或整理理论与计算科研项目，建立 reference �
         ├── main.tex
         ├── README.md
         ├── <build-entry-and-config>
-        ├── sections/
-        ├── styles/
+        ├── main.pdf
         ├── assets/
-        ├── output/
         └── build/
 ```
 
 这是可用结构，非要求立即建立所有节点。根目录使用 `reference/`、`instruction/` 和 `script/` 单数；skill 包自身的 `references/` 是指导文件，不是研究项目的文献目录。`reference.bib` 由用户维护，初始化只说明其位置，缺失时记录情况，不生成伪条目或自动补充条目。语言子目录、图片、输出及构建目录仅在实际需要时创建。
 
 `discussion/` 保存用户要求、方向比较、判断依据和已确认决定。`instruction/` 是按需启用的指导方案归档，保存导师、合作者及其他人对项目的指导意见，按实际指导日期组织，沿用 discussion 的总索引、每日索引与主题稿结构；记录指导者与来源，相关讨论链接指导原稿。`calculations/` 保存探索性模型、完整推导、解释与核验摘要。`script/` 保存程序、原始输出及日志。`notes.md` 保存已获授权采用的正式推导及文献基线。研究地图概括源稿，slides 按当前任务展示研究内容，二者均不能替代完整证明或擅自扩大采用范围。
+
+## 初始化 LaTeX 文稿
+
+每份 LaTeX 文稿默认只设一个可直接编辑的 `main.tex`，正文、各节、图表说明和附录写在其中。使用章节命令和编辑器大纲导航，保留独立图片、必要样式及已有文献库。编译直接更新同目录 `main.pdf` 和 `main.synctex.gz`，不经由第二份 PDF。把这一约定写进项目指引并传给合稿者。既有项目只在授权范围内调整，明确分稿要求或强制模板优先。Markdown 材料保持原格式。
+
+按实际工作区配置 VS Code LaTeX Workshop 保存编译、内置预览与双向定位。远程 SSH 在远端验证，主文件搜索排除构建、备份和试排目录，保留其他有效入口。具体构建与验收见 [编辑和编译](references/slides.md#编辑和编译)。
 
 ## 按任务读取规范
 
