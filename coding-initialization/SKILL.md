@@ -19,6 +19,10 @@ Follow the three-stage workflow:
 
 At every stage, preserve the connection between implementation, physical meaning, mathematical reasoning, and reported results.
 
+## Research writing and figures
+
+For papers, slides, reports, tutorials and research figures or tables, Codex provides content guidance only. It can identify evidence, quantities, comparisons, assumptions and issues in read-only review. Claude Opus 4.6 (`claude-opus-4-6`) alone drafts and revises the wording, draws figures, creates tables, writes and runs their generation code, and integrates the final material. This includes notebook plots, captions, single edits and post-review fixes. Keep numerical work separate from presentation. Verify the actual writer model. If unavailable, report the pending work without substituting another model. Follow `research-beamer-slides` for Beamer and `research-paper-writing` for papers.
+
 ## Early Stage
 
 Use Jupyter Notebook for initial program development. Do not begin Python research development as plain `.py` scripts unless the user explicitly asks for that.
