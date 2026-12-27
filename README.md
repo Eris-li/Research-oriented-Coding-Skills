@@ -3,7 +3,7 @@
 
 ## Skills
 
-科研写作中 Codex 只负责内容指导与只读核对。全部遣词造句、作图、制表、图表脚本、合稿和修改由 Claude Opus 4.6（`claude-opus-4-6`）完成。
+科研写作中 Codex 只负责内容指导与只读核对。全部遣词造句、作图、制表、图表脚本、合稿和修改由 Claude Opus 4.6（`claude-opus-4-6`）完成。唯一例外：示意图里写实的实物部件素材按 Claude 的计划由 Codex 生成，排版、文字、配色和组合仍由 Claude 完成。
 
 - [`research-paper-writing`](research-paper-writing/SKILL.md) 规定科研论文和 LaTeX 提案的内容交接、写作、图表、审后修订与单文件编译流程。
 - [`research-schematics`](research-schematics/SKILL.md) 用于无数据的科研示意图，解释问题设定、操作流程、装置与方案差异。附[论文实例](research-schematics/references/examples.md)。
